@@ -1975,6 +1975,9 @@ class ParquetDataCatalog(BaseDataCatalog):
         where: str | None = None,
     ) -> str:
         # Build datafusion SQL query
+        if not re.match(r"^[a-zA-Z0-9_]+$", str(table)):
+            raise ValueError("Invalid input")
+
         query = f"SELECT * FROM {table}"  # noqa: S608
         conditions: list[str] = [] + ([where] if where else [])
 
