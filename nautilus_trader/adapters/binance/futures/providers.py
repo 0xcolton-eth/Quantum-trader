@@ -404,7 +404,7 @@ class BinanceFuturesInstrumentProvider(InstrumentProvider):
             taker_fee = Decimal(0)
 
             if fee:
-                assert fee.symbol == symbol_info.symbol
+                if not fee.symbol == symbol_info.symbol: raise AssertionError
                 maker_fee = Decimal(fee.makerCommissionRate)
                 taker_fee = Decimal(fee.takerCommissionRate)
 

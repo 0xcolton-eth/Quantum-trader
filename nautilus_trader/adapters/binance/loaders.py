@@ -75,7 +75,8 @@ class BinanceOrderBookDeltaDataLoader:
             "sequence",
         ]
         df = df[columns]
-        assert isinstance(df, pd.DataFrame)
+        if not isinstance(df, pd.DataFrame):
+            raise AssertionError()
 
         return df
 

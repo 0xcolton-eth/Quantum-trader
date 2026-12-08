@@ -144,7 +144,8 @@ def nautilus_limit_on_close_to_place_instructions(
     command: SubmitOrder,
     instrument: BettingInstrument,
 ) -> PlaceInstruction:
-    assert isinstance(command.order, NautilusLimitOrder)
+    if not isinstance(command.order, NautilusLimitOrder):
+        raise AssertionError
     instructions = PlaceInstruction(
         order_type=OrderType.LIMIT_ON_CLOSE,
         selection_id=int(instrument.selection_id),
@@ -201,7 +202,8 @@ def nautilus_market_on_close_to_place_instructions(
     command: SubmitOrder,
     instrument: BettingInstrument,
 ) -> PlaceInstruction:
-    assert isinstance(command.order, NautilusMarketOrder)
+    if not isinstance(command.order, NautilusMarketOrder):
+        raise AssertionError
     instructions = PlaceInstruction(
         order_type=OrderType.MARKET_ON_CLOSE,
         selection_id=int(instrument.selection_id),
