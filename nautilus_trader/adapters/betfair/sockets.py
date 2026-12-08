@@ -342,9 +342,10 @@ class BetfairMarketStreamClient(BetfairStreamClient):
                 "Subscribing to Betfair market stream without any filters - "
                 "this will receive updates for all available markets",
             )
-        assert any(
+        if not any(
             (subscribe_book_updates, subscribe_trade_updates),
-        ), "Must subscribe to either book updates or trades"
+        ):
+            raise AssertionError("Must subscribe to either book updates or trades")
 
         if market_ids is not None:
             # TODO - Log a warning about inefficiencies of specific market ids - Won't receive any updates for new

@@ -388,7 +388,8 @@ class BybitExecutionClient(LiveExecutionClient):
 
     async def _apply_margin_mode_setting(self) -> None:
         try:
-            assert self._margin_mode is not None  # type checking
+            if self._margin_mode is None:
+                raise AssertionError("self._margin_mode is None")
             await self._http_client.set_margin_mode(self._margin_mode)
             self._log.info(f"Set account margin mode to {self._margin_mode}")
         except Exception as e:

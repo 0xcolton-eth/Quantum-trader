@@ -512,9 +512,10 @@ class BetfairExecutionClient(LiveExecutionClient):
         self._log.debug(
             f"Listing current orders for {command.venue_order_id=} {command.client_order_id=}",
         )
-        assert command.venue_order_id is not None or command.client_order_id is not None, (
-            "Require one of venue_order_id or client_order_id"
-        )
+        if not (command.venue_order_id is not None or command.client_order_id is not None):
+            raise AssertionError(
+                "Require one of venue_order_id or client_order_id"
+            )
 
         try:
             if command.venue_order_id is not None:
@@ -1167,7 +1168,8 @@ class BetfairExecutionClient(LiveExecutionClient):
             deleted_bet_id = report.cancel_instruction_report.instruction.bet_id
             self._log.debug(f"{existing_order}, {deleted_bet_id}")
             err = f"{deleted_bet_id} != {existing_order.venue_order_id}"
-            assert existing_order.venue_order_id == VenueOrderId(str(deleted_bet_id)), err
+            if not existing_order.venue_order_id == VenueOrderId(str(deleted_bet_id)):
+                raise AssertionError(err)
 
             place_instruction = report.place_instruction_report
             venue_order_id = VenueOrderId(str(place_instruction.bet_id))

@@ -1122,7 +1122,8 @@ class BinanceCommonExecutionClient(LiveExecutionClient):
         position_side: BinanceFuturesPositionSide | None,
         price_match: str | None,
     ) -> None:
-        assert price_match is None  # type checking
+        if price_match is not None:
+            raise AssertionError  # type checking
 
         if order.trigger_type in (TriggerType.DEFAULT, TriggerType.LAST_PRICE):
             working_type = "CONTRACT_PRICE"

@@ -418,14 +418,18 @@ def runner_change_to_order_book_deltas(
     """
     Convert a RunnerChange to a list of OrderBookDeltas.
     """
-    assert not rc.bdatb, (
-        "Incorrect orderbook data found (best display), should only be `atb` and `atl`"
-    )
-    assert not rc.bdatl, (
-        "Incorrect orderbook data found (best display), should only be `atb` and `atl`"
-    )
-    assert not rc.batb, "Incorrect orderbook data found (best) should only be `atb` and `atl`"
-    assert not rc.batl, "Incorrect orderbook data found (best) should only be `atb` and `atl`"
+    if rc.bdatb:
+        raise AssertionError(
+            "Incorrect orderbook data found (best display), should only be `atb` and `atl`"
+        )
+    if rc.bdatl:
+        raise AssertionError(
+            "Incorrect orderbook data found (best display), should only be `atb` and `atl`"
+        )
+    if rc.batb:
+        raise AssertionError("Incorrect orderbook data found (best) should only be `atb` and `atl`")
+    if rc.batl:
+        raise AssertionError("Incorrect orderbook data found (best) should only be `atb` and `atl`")
 
     deltas: list[OrderBookDelta] = []
 
