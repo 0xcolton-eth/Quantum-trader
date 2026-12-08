@@ -14,7 +14,11 @@ RUN apt-get update && \
 
 # Install UV
 COPY uv-version ./
-RUN UV_VERSION=$(cat uv-version) && curl -LsSf https://astral.sh/uv/$UV_VERSION/install.sh | sh
+RUN UV_VERSION=$(cat uv-version) && \
+    curl -LsSf -o /tmp/uv-install.sh https://astral.sh/uv/$UV_VERSION/install.sh && \
+    echo "2dbc8204431a43a30f5396f3bb94d3f4505a2aabd4d35a9f75d5d9d6cfa81528  /tmp/uv-install.sh" | sha256sum -c - && \
+    sh /tmp/uv-install.sh && \
+    rm -f /tmp/uv-install.sh
 
 RUN uv pip install --system jupyterlab datafusion
 
